@@ -16,17 +16,47 @@ const state = {
 
 // Inicialização
 document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
-    initNavigation();
-    initFlashcards();
-    initGallery();
-    initCalendar();
-    initChat();
-    initTimer();
-    initNotes();
-    updateStats();
-    updateUpcomingEvents();
-    startStudyTimer();
+    console.log('🚀 Iniciando aplicação...');
+    
+    try {
+        console.log('1️⃣ Iniciando tema...');
+        initTheme();
+        
+        console.log('2️⃣ Iniciando navegação...');
+        initNavigation();
+        
+        console.log('3️⃣ Iniciando flashcards...');
+        initFlashcards();
+        
+        console.log('4️⃣ Iniciando galeria...');
+        initGallery();
+        
+        console.log('5️⃣ Iniciando calendário...');
+        initCalendar();
+        
+        console.log('6️⃣ Iniciando chat...');
+        initChat();
+        
+        console.log('7️⃣ Iniciando timer...');
+        initTimer();
+        
+        console.log('8️⃣ Iniciando anotações...');
+        initNotes();
+        
+        console.log('9️⃣ Atualizando estatísticas...');
+        updateStats();
+        
+        console.log('🔟 Atualizando eventos...');
+        updateUpcomingEvents();
+        
+        console.log('⏰ Iniciando timer de estudo...');
+        startStudyTimer();
+        
+        console.log('✅ Aplicação iniciada com sucesso!');
+    } catch (error) {
+        console.error('❌ Erro ao iniciar aplicação:', error);
+        alert('Erro ao carregar o site. Verifique o console (F12) para mais detalhes.');
+    }
 });
 
 // Tema
@@ -47,6 +77,8 @@ function initTheme() {
 
 // Navegação
 function initNavigation() {
+    console.log('📍 Iniciando navegação...');
+    
     const navBtns = document.querySelectorAll('.nav-btn, .sidebar-btn');
     const sections = document.querySelectorAll('.section');
     const sidebar = document.getElementById('sidebar');
@@ -54,6 +86,13 @@ function initNavigation() {
     const menuToggle = document.getElementById('menuToggle');
     const closeSidebar = document.getElementById('closeSidebar');
     const themeToggleSidebar = document.getElementById('themeToggleSidebar');
+    
+    console.log(`Encontrados: ${navBtns.length} botões de navegação, ${sections.length} seções`);
+    
+    if (!sidebar) console.warn('⚠️ Sidebar não encontrado');
+    if (!sidebarOverlay) console.warn('⚠️ SidebarOverlay não encontrado');
+    if (!menuToggle) console.warn('⚠️ MenuToggle não encontrado');
+    if (!closeSidebar) console.warn('⚠️ CloseSidebar não encontrado');
     
     // Abrir sidebar
     if (menuToggle) {
